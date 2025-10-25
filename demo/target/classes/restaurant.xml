@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<restaurant xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            >
+    
+    <menu>
+        <plat id="P001" enPromotion="true">
+            <nom>Pizza Margherita</nom>
+            <categorie>Pizza</categorie>
+            <description>Pizza classique avec tomate, mozzarella et basilic</description>
+            <prix devise="TND">18.50</prix>
+            <tempsPréparation>15</tempsPréparation>
+            <calories>850</calories>
+            <vegetarien>true</vegetarien>
+            <ingredients>
+                <ingredient>Tomate</ingredient>
+                <ingredient>Mozzarella</ingredient>
+                <ingredient>Basilic</ingredient>
+                <ingredient>Huile d'olive</ingredient>
+            </ingredients>
+        </plat>
+        
+        <plat id="P002" enPromotion="false">
+            <nom>Couscous Royal</nom>
+            <categorie>Plat Tunisien</categorie>
+            <description>Couscous avec viande d'agneau, poulet et merguez</description>
+            <prix devise="TND">25.00</prix>
+            <tempsPréparation>30</tempsPréparation>
+            <calories>1200</calories>
+            <vegetarien>false</vegetarien>
+            <ingredients>
+                <ingredient>Semoule</ingredient>
+                <ingredient>Agneau</ingredient>
+                <ingredient>Poulet</ingredient>
+                <ingredient>Merguez</ingredient>
+                <ingredient>Légumes</ingredient>
+            </ingredients>
+        </plat>
+        
+        <plat id="P003" enPromotion="true">
+            <nom>Salade César</nom>
+            <categorie>Entrée</categorie>
+            <description>Salade fraîche avec poulet grillé, croûtons et parmesan</description>
+            <prix devise="TND">12.00</prix>
+            <tempsPréparation>10</tempsPréparation>
+            <calories>450</calories>
+            <vegetarien>false</vegetarien>
+            <ingredients>
+                <ingredient>Laitue</ingredient>
+                <ingredient>Poulet</ingredient>
+                <ingredient>Parmesan</ingredient>
+                <ingredient>Croûtons</ingredient>
+                <ingredient>Sauce César</ingredient>
+            </ingredients>
+        </plat>
+        
+        <plat id="P004" enPromotion="false">
+            <nom>Pasta Carbonara</nom>
+            <categorie>Pâtes</categorie>
+            <description>Pâtes à la crème avec lardons et parmesan</description>
+            <prix devise="TND">16.00</prix>
+            <tempsPréparation>20</tempsPréparation>
+            <calories>950</calories>
+            <vegetarien>false</vegetarien>
+            <ingredients>
+                <ingredient>Pâtes</ingredient>
+                <ingredient>Lardons</ingredient>
+                <ingredient>Crème</ingredient>
+                <ingredient>Parmesan</ingredient>
+                <ingredient>Œuf</ingredient>
+            </ingredients>
+        </plat>
+        
+        <plat id="P005" enPromotion="true">
+            <nom>Tajine aux Légumes</nom>
+            <categorie>Plat Tunisien</categorie>
+            <description>Tajine végétarien avec légumes de saison</description>
+            <prix devise="TND">14.00</prix>
+            <tempsPréparation>25</tempsPréparation>
+            <calories>600</calories>
+            <vegetarien>true</vegetarien>
+            <ingredients>
+                <ingredient>Courgettes</ingredient>
+                <ingredient>Carottes</ingredient>
+                <ingredient>Pommes de terre</ingredient>
+                <ingredient>Pois chiches</ingredient>
+                <ingredient>Épices</ingredient>
+            </ingredients>
+        </plat>
+    </menu>
+
+    
+    <!--clients-->
+    <!--remarque les num et le adr mail est vertual-->
+    <clients>
+        <client id="C001" fidele="true">
+            <nom>Ben Ahmed</nom>
+            <prenom>Fatma</prenom>
+            <email>fatma.benahmed@email.com</email>
+            <telephone>+216 20 123 456</telephone>
+            <adresse>
+                <rue>Avenue Habib Bourguiba</rue>
+                <ville>Tunis</ville>
+                <codePostal>1000</codePostal>
+            </adresse>
+            <dateInscription>2023-05-15</dateInscription>
+            <pointsFidelite>450</pointsFidelite>
+        </client>
+        
+        <client id="C002" fidele="true">
+            <nom>Trabelsi</nom>
+            <prenom>Mohamed</prenom>
+            <email>mohamed.trabelsi@email.com</email>
+            <telephone>+216 25 987 654</telephone>
+            <adresse>
+                <rue>Rue de la Liberté</rue>
+                <ville>Sfax</ville>
+                <codePostal>3000</codePostal>
+            </adresse>
+            <dateInscription>2024-01-20</dateInscription>
+            <pointsFidelite>280</pointsFidelite>
+        </client>
+        
+        <client id="C003" fidele="false">
+            <nom>Khalil</nom>
+            <prenom>Amel</prenom>
+            <email>amel.khalil@email.com</email>
+            <telephone>+216 22 456 789</telephone>
+            <adresse>
+                <rue>Avenue de la République</rue>
+                <ville>Sousse</ville>
+                <codePostal>4000</codePostal>
+            </adresse>
+            <dateInscription>2024-10-01</dateInscription>
+            <pointsFidelite>50</pointsFidelite>
+        </client>
+        
+        <client id="C004" fidele="true">
+            <nom>Sassi</nom>
+            <prenom>Karim</prenom>
+            <email>karim.sassi@email.com</email>
+            <telephone>+216 28 321 654</telephone>
+            <adresse>
+                <rue>Rue Mongi Slim</rue>
+                <ville>Tunis</ville>
+                <codePostal>1002</codePostal>
+            </adresse>
+            <dateInscription>2022-11-10</dateInscription>
+            <pointsFidelite>820</pointsFidelite>
+        </client>
+    </clients>
+    <!--commandes-->
+    <commandes>
+        <commande id="CMD001" statut="livrée">
+            <clientRef>C001</clientRef>
+            <dateCommande>2025-10-25T12:30:00</dateCommande>
+            <typeLivraison>domicile</typeLivraison>
+            <articles>
+                <article>
+                    <platRef>P001</platRef>
+                    <quantite>2</quantite>
+                    <prixUnitaire>18.50</prixUnitaire>
+                </article>
+                <article>
+                    <platRef>P003</platRef>
+                    <quantite>1</quantite>
+                    <prixUnitaire>12.00</prixUnitaire>
+                </article>
+            </articles>
+            <montantTotal>49.00</montantTotal>
+            <fraisLivraison>3.00</fraisLivraison>
+        </commande>
+        
+        <commande id="CMD002" statut="en_préparation">
+            <clientRef>C002</clientRef>
+            <dateCommande>2025-10-25T13:15:00</dateCommande>
+            <typeLivraison>sur_place</typeLivraison>
+            <articles>
+                <article>
+                    <platRef>P002</platRef>
+                    <quantite>1</quantite>
+                    <prixUnitaire>25.00</prixUnitaire>
+                </article>
+                <article>
+                    <platRef>P004</platRef>
+                    <quantite>1</quantite>
+                    <prixUnitaire>16.00</prixUnitaire>
+                </article>
+            </articles>
+            <montantTotal>41.00</montantTotal>
+            <fraisLivraison>0.00</fraisLivraison>
+        </commande>
+        
+        <commande id="CMD003" statut="en_livraison">
+            <clientRef>C004</clientRef>
+            <dateCommande>2025-10-25T14:00:00</dateCommande>
+            <typeLivraison>domicile</typeLivraison>
+            <articles>
+                <article>
+                    <platRef>P005</platRef>
+                    <quantite>3</quantite>
+                    <prixUnitaire>14.00</prixUnitaire>
+                </article>
+            </articles>
+            <montantTotal>42.00</montantTotal>
+            <fraisLivraison>3.00</fraisLivraison>
+        </commande>
+        
+        <commande id="CMD004" statut="confirmée">
+            <clientRef>C003</clientRef>
+            <dateCommande>2025-10-25T14:30:00</dateCommande>
+            <typeLivraison>à_emporter</typeLivraison>
+            <articles>
+                <article>
+                    <platRef>P001</platRef>
+                    <quantite>1</quantite>
+                    <prixUnitaire>18.50</prixUnitaire>
+                </article>
+            </articles>
+            <montantTotal>18.50</montantTotal>
+            <fraisLivraison>0.00</fraisLivraison>
+        </commande>
+    </commandes>
+    <!--personnel-->
+    <personnel>
+        <employe id="E001" poste="chef">
+            <nom>Hammami</nom>
+            <prenom>Rachid</prenom>
+            <email>rachid.hammami@restaurant.tn</email>
+            <telephone>+216 98 111 222</telephone>
+            <dateEmbauche>2020-03-15</dateEmbauche>
+            <salaire devise="TND">2500</salaire>
+            <horaire>temps_plein</horaire>
+        </employe>
+        
+        <employe id="E002" poste="serveur">
+            <nom>Jebali</nom>
+            <prenom>Sonia</prenom>
+            <email>sonia.jebali@restaurant.tn</email>
+            <telephone>+216 97 222 333</telephone>
+            <dateEmbauche>2022-06-01</dateEmbauche>
+            <salaire devise="TND">1200</salaire>
+            <horaire>temps_plein</horaire>
+        </employe>
+        
+        <employe id="E003" poste="livreur">
+            <nom>Bouzid</nom>
+            <prenom>Ali</prenom>
+            <email>ali.bouzid@restaurant.tn</email>
+            <telephone>+216 96 333 444</telephone>
+            <dateEmbauche>2023-09-10</dateEmbauche>
+            <salaire devise="TND">900</salaire>
+            <horaire>temps_partiel</horaire>
+        </employe>
+        
+        <employe id="E004" poste="cuisinier">
+            <nom>Manai</nom>
+            <prenom>Nadia</prenom>
+            <email>nadia.manai@restaurant.tn</email>
+            <telephone>+216 95 444 555</telephone>
+            <dateEmbauche>2021-11-20</dateEmbauche>
+            <salaire devise="TND">1800</salaire>
+            <horaire>temps_plein</horaire>
+        </employe>
+    </personnel>
+    
+</restaurant>

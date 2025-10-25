@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+   <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    
+    <!-- racine -->
+    <xs:element name="restaurant">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="menu" type="MenuType"/>
+                <xs:element name="clients" type="ClientsType"/>
+                <xs:element name="commandes" type="CommandesType"/>
+                <xs:element name="personnel" type="PersonnelType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    <!-- Type Menu -->
+    <xs:complexType name="MenuType">
+        <xs:sequence>
+            <xs:element name="plat" type="PlatType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Type Plat -->
+    <xs:complexType name="PlatType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="categorie" type="xs:string"/>
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="prix" type="PrixType"/>
+            <xs:element name="tempsPréparation" type="xs:positiveInteger"/>
+            <xs:element name="calories" type="xs:positiveInteger"/>
+            <xs:element name="vegetarien" type="xs:boolean"/>
+            <xs:element name="ingredients" type="IngredientsType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="enPromotion" type="xs:boolean" use="required"/>
+    </xs:complexType>
+    
+    <!-- Type Prix -->
+    <xs:complexType name="PrixType">
+        <xs:simpleContent>
+            <xs:extension base="xs:decimal">
+                <xs:attribute name="devise" type="xs:string" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+    
+    <!-- Type Ingredients -->
+    <xs:complexType name="IngredientsType">
+        <xs:sequence>
+            <xs:element name="ingredient" type="xs:string" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Type Clients -->
+    <xs:complexType name="ClientsType">
+        <xs:sequence>
+            <xs:element name="client" type="ClientType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Type Client -->
+    <xs:complexType name="ClientType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="prenom" type="xs:string"/>
+            <xs:element name="email" type="xs:string"/>
+            <xs:element name="telephone" type="xs:string"/>
+            <xs:element name="adresse" type="AdresseType"/>
+            <xs:element name="dateInscription" type="xs:date"/>
+            <xs:element name="pointsFidelite" type="xs:nonNegativeInteger"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="fidele" type="xs:boolean" use="required"/>
+    </xs:complexType>
+    
+    <!-- Type Adresse -->
+    <xs:complexType name="AdresseType">
+        <xs:sequence>
+            <xs:element name="rue" type="xs:string"/>
+            <xs:element name="ville" type="xs:string"/>
+            <xs:element name="codePostal" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Type Commandes -->
+    <xs:complexType name="CommandesType">
+        <xs:sequence>
+            <xs:element name="commande" type="CommandeType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Type Commande -->
+    <xs:complexType name="CommandeType">
+        <xs:sequence>
+            <xs:element name="clientRef" type="xs:string"/>
+            <xs:element name="dateCommande" type="xs:dateTime"/>
+            <xs:element name="typeLivraison" type="xs:string"/>
+            <xs:element name="articles" type="ArticlesType"/>
+            <xs:element name="montantTotal" type="xs:decimal"/>
+            <xs:element name="fraisLivraison" type="xs:decimal"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="statut" type="xs:string" use="required"/>
+    </xs:complexType>
+    
+    <!-- Type Articles -->
+    <xs:complexType name="ArticlesType">
+        <xs:sequence>
+            <xs:element name="article" type="ArticleType" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Type Article -->
+    <xs:complexType name="ArticleType">
+        <xs:sequence>
+            <xs:element name="platRef" type="xs:string"/>
+            <xs:element name="quantite" type="xs:positiveInteger"/>
+            <xs:element name="prixUnitaire" type="xs:decimal"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Type Personnel -->
+    <xs:complexType name="PersonnelType">
+        <xs:sequence>
+            <xs:element name="employe" type="EmployeType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Type Employe -->
+    <xs:complexType name="EmployeType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="prenom" type="xs:string"/>
+            <xs:element name="email" type="xs:string"/>
+            <xs:element name="telephone" type="xs:string"/>
+            <xs:element name="dateEmbauche" type="xs:date"/>
+            <xs:element name="salaire" type="SalaireType"/>
+            <xs:element name="horaire" type="xs:string"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="poste" type="xs:string" use="required"/>
+    </xs:complexType>
+    
+    <!-- Type Salaire -->
+    <xs:complexType name="SalaireType">
+        <xs:simpleContent>
+            <xs:extension base="xs:decimal">
+                <xs:attribute name="devise" type="xs:string" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+    
+</xs:schema>

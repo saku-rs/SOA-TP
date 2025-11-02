@@ -29,7 +29,6 @@ public class Main {
         System.out.println("-------------------------------------------------------");
         processor.validateXMLWithXSD();
 
-        // Étape 2: Interrogation XPath
         System.out.println("\n\nINTERROGATION XPATH");
 
         processor.executeXPathQueries();
